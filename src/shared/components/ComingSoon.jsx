@@ -28,10 +28,7 @@ export default function ComingSoon({ title = "Page Under Development" }) {
           We are updating our digital platform with interactive product catalogs, technical documentation, and scientific specifications.
         </p>
 
-        {/* Icon Feature */}
-        <div className="w-20 h-20 mx-auto mb-8 rounded-2xl bg-gradient-to-tr from-[#030B7D] to-[#1A2FD4] text-white flex items-center justify-center shadow-lg shadow-blue-900/20 border border-blue-200">
-          <Clock className="w-9 h-9 text-white animate-pulse" />
-        </div>
+
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

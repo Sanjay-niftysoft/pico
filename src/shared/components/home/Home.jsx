@@ -15,10 +15,15 @@ import heroEducation from '../../../assets/images/hero_education.jpg';
 import aboutImg from '../../../assets/images/about_equipment.jpg';
 import aboutCollage from '../../../assets/images/about_collage.png';
 import aboutEspinNano from '../../../assets/images/product_espin_nano.jpg';
+import { tamilNaduUniversities } from '../../../data/tamilNaduUniversities';
 // Helper to prefix asset paths with the correct base path (e.g. for /demo/)
 const getAssetUrl = (url) => {
-  if (url && url.startsWith('/') && !url.startsWith('/demo/')) {
-    return `${import.meta.env.BASE_URL || '/'}${url.slice(1)}`;
+  if (typeof url === 'string' && url.startsWith('/')) {
+    const normalizedUrl = url.startsWith('/demo/') ? url.slice('/demo'.length) : url;
+    if (normalizedUrl.startsWith(import.meta.env.BASE_URL || '/')) {
+      return normalizedUrl;
+    }
+    return `${import.meta.env.BASE_URL || '/'}${normalizedUrl.replace(/^\/+/, '')}`;
   }
   return url;
 };
@@ -284,20 +289,18 @@ function Hero() {
 
           <div className="w-full flex flex-col gap-5 z-20 shrink-0">
             <div className="flex flex-row justify-center gap-3 w-full">
-              <a 
-                href="#about"
-                onClick={(e) => handleScrollTo(e, 'about')}
+              <Link 
+                to="/products"
                 className="flex-1 font-heading text-[11px] xs:text-xs font-bold uppercase tracking-wider text-white bg-[#030B7D] border border-[#030B7D] py-3.5 xs:py-4 rounded shadow-lg shadow-[#030B7D]/20 hover:bg-[#02075d] transition-all duration-200 text-center cursor-pointer flex items-center justify-center"
               >
-                Learn More
-              </a>
-              <a 
-                href="#products"
-                onClick={(e) => handleScrollTo(e, 'products')}
+                View All
+              </Link>
+              <Link 
+                to="/quote"
                 className="flex-1 font-heading text-[11px] xs:text-xs font-bold uppercase tracking-wider text-[#030B7D] bg-white border border-[#030B7D] py-3.5 xs:py-4 rounded shadow-sm hover:bg-slate-50 transition-all duration-200 text-center cursor-pointer flex items-center justify-center"
               >
                 Enquiry Now
-              </a>
+              </Link>
             </div>
 
             <div className="flex items-center justify-between w-full px-1">
@@ -387,21 +390,19 @@ function Hero() {
 
                 {/* Actions */}
                 <div className="flex flex-row justify-start gap-3 w-auto md:gap-3.5">
-                  <a 
-                    href="#about"
-                    onClick={(e) => handleScrollTo(e, 'about')}
+                  <Link 
+                    to="/products"
                     className="flex-none font-heading text-xs md:text-sm font-bold uppercase tracking-wider text-white border border-white/25 px-7 py-4 rounded-md hover:bg-white/10 hover:border-white transition-all duration-200 text-center cursor-pointer"
                   >
-                    Learn More
-                  </a>
-                  <a 
-                    href="#products"
-                    onClick={(e) => handleScrollTo(e, 'products')}
+                    View All
+                  </Link>
+                  <Link 
+                    to="/quote"
                     className="flex-none font-heading text-xs md:text-sm font-bold uppercase tracking-wider text-white bg-sci-accent px-7 py-4 rounded-md hover:bg-blue-700 transition-all duration-200 flex items-center justify-center gap-2 group hover:shadow-lg hover:shadow-sci-accent/25 cursor-pointer text-center"
                   >
                     <span>Enquiry Now</span>
                     <ArrowRight className="w-4 h-4 hidden sm:inline transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -660,14 +661,13 @@ function About() {
             </div>
 
             <div>
-              <a
-                href="#contact"
-                onClick={(e) => handleScrollTo(e, 'contact')}
+              <Link
+                to="/about"
                 className="font-heading text-xs font-bold uppercase tracking-wider text-white bg-sci-accent px-7 py-4 rounded-md hover:bg-blue-700 transition-all duration-200 inline-flex items-center gap-2 group hover:shadow-lg hover:shadow-sci-accent/25 cursor-pointer"
               >
                 <span>Discover Our Journey</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -697,54 +697,31 @@ function About() {
 // ============================================================================
 // 3b. CATEGORIES SECTION COMPONENT
 // ===========================================================================
-const HOME_CATEGORIES = [
+export const HOME_CATEGORIES = [
   {
-    title: 'CHAAOS 1',
-    slug: 'chaaos-1',
+    title: 'CHAAOS',
+    slug: 'chaaos',
     image: '/banner/product/ch1 (1).jpg',
     desc: 'Advanced non-linear dynamics research setup for chaotic pendulum oscillations.'
   },
   {
-    title: 'CHAAOS 2',
-    slug: 'chaaos-2',
-    image: '/banner/product/CHAAOS2.png',
-    desc: 'pH / Concentration curve tracer and Figures Diode non-linear circuit study.'
-  },
-  {
-    title: 'CHAAOS 3',
-    slug: 'chaaos-3',
-    image: '/banner/product/ch13.jpg',
-    desc: 'Advanced experimental systems for chaotic motion and bifurcation analysis.'
-  },
-  {
-    title: 'ULTRASONIC BIO3',
+    title: 'DIGITAL ULTRASONIC INTERFEROMETER',
     slug: 'ultrasonic-bio3',
     image: '/banner/product/u1.jpg',
     desc: 'Specialized biochemical research cells for micro-sample velocity study.'
   },
   {
-    title: 'ULTRASONIC ANALOG IMPROVED',
+    title: 'ANALOG ULTRASONIC INTERFEROMETER',
     slug: 'ULTRASONIC ANALOG IMPROVED',
     image: '/banner/product/ULTROSONIC ANALOG IMPROVED.png',
     desc: 'Direct dial readout micrometer adjustment high thermal stability.'
   },
   {
-    title: 'DECADE RESISTANCE BOX',
-    slug: 'decade-resistance-box',
-    image: '/banner/product/dr1.jpg',
-    desc: 'High-resolution decade dial resistance boxes for laboratory calibration.'
-  },
-  {
-    title: 'DECADE CAPACITANCE BOX',
-    slug: 'decade-capacitance-box',
-    image: '/banner/product/image copy.png',
-    desc: 'Precision capacitance selection and laboratory standards.'
-  },
-  {
-    title: 'DECADE INDUCTANCE BOX',
-    slug: 'decade-inductance-box',
-    image: '/banner/product/dc3.jpg',
-    desc: 'Toroidal multi-tap decade inductance box with low magnetic coupling.'
+    title: 'ELECTRONIC CELL SUBSTITUTES',
+    slug: 'electronic-cell-substitutes',
+    image: '/electric.png',
+    bgColor: 'bg-[#e49bb4]',
+    desc: 'High-stability, solid-state reference voltage sources.'
   },
   {
     title: 'STANDARD RESISTOR',
@@ -752,71 +729,59 @@ const HOME_CATEGORIES = [
     image: '/banner/product/sr1.jpg',
     desc: 'High-precision reference standard for resistance calibration.'
   },
-  {
-    title: 'DANIEL CELL',
-    slug: 'daniel-cell',
-    image: '/banner/product/d1.jpg',
-    desc: 'Standard copper-zinc electrochemical cell potential reference.'
+    {
+    title: 'STANDARD CAPACITOR',
+    slug: 'standard-capacitor',
+    image: '/banner/product/sr1.jpg',
+    desc: 'High-precision reference standard for capacitance calibration.'
   },
   {
-    title: 'LECLANCHE CELL',
-    slug: 'leclanche-cell',
-    image: '/banner/product/WestonCadmiumCell.png',
-    desc: 'Traditional solid-state Leclanché cell reference standard.'
+    title: 'DECADE RESISTANCE BOX',
+    slug: 'decade-resistance-box',
+    image: '/demo/DECADE RESISTANCE BOX.PNG',
+    desc: 'High-resolution decade dial resistance boxes for laboratory calibration.'
   },
   {
-    title: 'WESTON CADMIUM CELL',
-    slug: 'weston-cadmium-cell',
-    image: '/banner/product/l1.jpg',
-    desc: '1.018 V high-stability Weston Cadmium voltage reference cell.'
+    title: 'DECADE CAPACITANCE BOX',
+    slug: 'decade-capacitance-box',
+    image: '/demo/Conductivity Meter.png',
+    desc: 'Precision capacitance selection and laboratory standards.'
   },
   {
-    title: 'HALL EFFECT',
-    slug: 'hall-effect',
-    image: '/banner/product/Hall Effect Apparatus.png',
-    desc: 'Dual electromagnet coil semiconductor Hall coefficient setup.'
+    title: 'INDUCTANCE COIL',
+    slug: 'inductance-coil',
+    image: '/demo/INDUCTANCE COIL.png',
+    desc: 'Toroidal multi-tap inductance coil with low magnetic coupling.'
   },
   {
-    title: 'LASER',
-    slug: 'laser',
-    image: '/banner/product/laser.jpg',
-    desc: 'Optical rail system with semiconductor red/green sources.'
+    title: 'LASER EXPERIMENT SETUP',
+    slug: 'laser-experiment-setup',
+    image: '/Laser.png',
+    desc: 'Complete optical setup for laser diffraction and interference studies.'
   },
   {
-    title: 'FIBRE OPTICS',
-    slug: 'fibre-optics',
-    image: '/banner/product/fibre.jpg',
-    desc: 'Power meter and light source numerical aperture study kit.'
+    title: 'DIGITAL pH METER',
+    slug: 'digital-ph-meter',
+    image: '/ph.png',
+    desc: 'High-precision digital pH measurement system for analytical chemistry.'
   },
   {
-    title: 'SONOMETER',
-    slug: 'sonometer',
-    image: '/banner/product/sonometer.jpg',
-    desc: 'A.C. string vibration experiment setup with 6V/1A power supply.'
+    title: 'ZENER DIODE CHARACTERISTICS',
+    slug: 'zener-diode-characteristics',
+    image: '/demo/Zener-Diode.png',
+    desc: 'Comprehensive setup for studying Zener diode breakdown characteristics.'
   },
   {
-    title: '10 WIRE POTENTIOMETER',
-    slug: '10-wire-potentiometer',
-    image: '/banner/product/potentiometer.jpg',
-    desc: '10 meters resistance wire teakwood frame EMF comparative calibration.'
+    title: 'DIGITAL CONDUCTIVITY METER',
+    slug: 'digital-conductivity-meter',
+    image: '/Conductivity Meter.png',
+    desc: 'Accurate measurement of solution conductivity for laboratory applications.'
   },
   {
-    title: 'PH METER',
-    slug: 'ph-meter',
-    image: '/banner/product/PH METER.png',
-    desc: 'Digital pH measurement system with temperature compensation.'
-  },
-  {
-    title: 'CONDUCTIVITY',
-    slug: 'conductivity',
-    image: '/banner/product/conductivity.jpg',
-    desc: 'Model 202 conductivity meter with built-in reference oscillator.'
-  },
-  {
-    title: 'DIGITAL POTENTIOMETER',
-    slug: 'digital-potentiometer',
-    image: '/banner/product/dial-potentiometer.jpg',
-    desc: 'Direct reading dial potentiometer with galvanometer null detector.'
+    title: 'HALL EFFECT SETUP',
+    slug: 'hall-effect-setup',
+    image: '/demo/hall-effect.png',
+    desc: 'Advanced apparatus for determining the Hall coefficient of semiconductor materials.'
   }
 ];
 
@@ -825,6 +790,7 @@ function HomeCategories() {
   const [visibleCount, setVisibleCount] = useState(6);
   const [loading, setLoading] = useState(false);
   const sectionRef = useRef(null);
+  const loadMoreRef = useRef(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -843,16 +809,29 @@ function HomeCategories() {
     return () => observer.disconnect();
   }, []);
 
-  const handleLoadMore = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setVisibleCount((prev) => prev + 6);
-      setLoading(false);
-    }, 450);
-  };
+  const hasMore = visibleCount < HOME_CATEGORIES.length;
+
+  useEffect(() => {
+    if (!hasMore || loading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setLoading(true);
+          setTimeout(() => {
+            setVisibleCount((prev) => prev + 6);
+            setLoading(false);
+          }, 1500);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (loadMoreRef.current) observer.observe(loadMoreRef.current);
+    return () => observer.disconnect();
+  }, [hasMore, loading]);
 
   const visibleCategories = HOME_CATEGORIES.slice(0, visibleCount);
-  const hasMore = visibleCount < HOME_CATEGORIES.length;
 
   return (
     <section ref={sectionRef} className="py-24 bg-[#F4F5FD] relative border-b border-[#EEF0FB]">
@@ -868,21 +847,12 @@ function HomeCategories() {
               PRODUCT CATALOG
             </span>
             <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-black tracking-tight leading-[1.1]">
-              Browse all Categories
+              Browse all Products
             </h2>
             <p className="text-[#3A3F8A] text-sm sm:text-base md:text-lg mt-3 max-w-[480px] leading-relaxed" style={{color:'black'}}>
               Explore our complete list of individual instruments and scientific laboratory division setups.
             </p>
           </div>
-
-          <Link
-            to="/products"
-            className="group inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-[#030B7D] border border-[#030B7D] px-6 py-3 rounded-md hover:bg-[#030B7D] hover:text-white transition-all duration-300 shrink-0 self-start sm:self-auto"
-          >
-            <Grid3X3 className="w-3.5 h-3.5" />
-            <span>View Category</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Link>
         </div>
 
         {/* 3x2 Grid */}
@@ -898,12 +868,12 @@ function HomeCategories() {
               }}
             >
               {/* Image Container */}
-              <div className="relative overflow-hidden aspect-[4/3] bg-[#F4F5FD] flex items-center justify-center">
+              <div className={`relative overflow-hidden aspect-[4/3] flex items-center justify-center ${cat.bgColor || 'bg-[#F4F5FD]'}`}>
                 {cat.image ? (
                   <img
                     src={getAssetUrl(cat.image.startsWith('public/') ? cat.image.substring(6) : cat.image)}
                     alt={cat.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#030B7D]/5 to-[#030B7D]/10 flex flex-col items-center justify-center text-center p-6">
@@ -929,10 +899,10 @@ function HomeCategories() {
                 <div className="h-[2px] w-0 bg-gradient-to-r from-[#030B7D] to-[#1A2FD4] rounded-full mb-4 group-hover:w-full transition-all duration-500 ease-out" />
 
                 <Link
-                  to={`/products?search=${encodeURIComponent(cat.title)}`}
+                  to={`/products?title=${encodeURIComponent(cat.title)}`}
                   className="group/btn inline-flex items-center justify-center gap-2 font-heading text-[10px] font-bold uppercase tracking-wider text-white bg-[#030B7D] px-4 py-2.5 rounded-md hover:bg-[#1A2FD4] transition-all duration-300 hover:shadow-lg hover:shadow-[#030B7D]/25 hover:-translate-y-0.5 w-full text-center"
                 >
-                  <span>View Category</span>
+                  <span>Explore More</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </Link>
               </div>
@@ -940,25 +910,23 @@ function HomeCategories() {
           ))}
         </div>
 
-        {/* Load More Categories Trigger */}
-        {hasMore && (
-          <div className="flex justify-center mt-16">
-            <button
-              onClick={handleLoadMore}
-              disabled={loading}
-              className="group inline-flex items-center justify-center gap-3 font-heading text-xs font-bold uppercase tracking-wider text-white bg-[#030B7D] hover:bg-[#1A2FD4] px-10 py-4 rounded-md transition-all duration-300 shadow-lg hover:shadow-[#030B7D]/25 hover:-translate-y-0.5 min-w-[200px]"
-            >
-              {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : (
-                <>
-                  <span>Load More Categories</span>
-                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                </>
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-16 relative">
+          <Link
+            to="/products"
+            className="group inline-flex items-center justify-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-[#030B7D] border border-[#030B7D] px-10 py-4 rounded-md hover:bg-[#030B7D] hover:text-white transition-all duration-300 shadow-sm hover:-translate-y-0.5 min-w-[200px]"
+          >
+            <Grid3X3 className="w-4 h-4" />
+            <span>View More Products</span>
+          </Link>
+
+          {hasMore && (
+            <div ref={loadMoreRef} className="absolute bottom-0 h-20 w-full pointer-events-none flex justify-center items-end">
+              {loading && (
+                <div className="w-6 h-6 border-2 border-[#030B7D]/30 border-t-[#030B7D] rounded-full animate-spin mb-4" />
               )}
-            </button>
-          </div>
-        )}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -1388,7 +1356,7 @@ const HOME_PRODUCTS = [
     name: 'DIGITAL POTENTIOMETER',
     series: 'Other Laboratories',
     spec: 'Model 171 direct reading dial potentiometer with null detector.',
-    image: '/banner/product/dial-potentiometer.jpg',
+    image: '/DIGITAL POTENTIOMETER/DIGITAL POTENTIOMETER.png',
   }
 ];
 
@@ -1445,69 +1413,40 @@ function HomeProductCard({ product, delay = 0, visible = false }) {
   );
 }
 
-function HomeProductGrid() {
-  const [cardsVisible, setCardsVisible] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches) { setCardsVisible(true); return; }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setTimeout(() => setCardsVisible(true), 100);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.05 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const visibleProducts = HOME_PRODUCTS.slice(0, 8);
-
+function EspinNanoSection() {
   return (
-    <section ref={sectionRef} className="py-24 bg-[#F4F5FD] relative">
-      {/* Subtle dot grid background */}
+    <section className="py-24 bg-[#F4F5FD] relative border-b border-[#EEF0FB]">
       <div className="absolute inset-0 opacity-[0.025] pointer-events-none bg-[radial-gradient(#030B7D_1px,transparent_1px)] [background-size:28px_28px]" />
-
-      <div className="max-w-[1340px] mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
-          <div>
+      <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="text-left flex flex-col items-start justify-center">
             <span className="font-heading text-[10px] font-bold uppercase tracking-[0.28em] text-black mb-3 inline-block">
-              PRODUCT CATALOG
+              ESPIN-NANO
             </span>
-            <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-black tracking-tight leading-[1.1]">
-              All Instruments
+            <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-black tracking-tight leading-[1.1] mb-6">
+              Precision Electrospinning Systems
             </h2>
-            <p className="text-slate-900 text-sm sm:text-base md:text-lg mt-3 max-w-[480px] leading-relaxed">
-              Browse our complete range of precision scientific instruments, from chaos dynamics systems to ultrasonic velocity measurement.
+            <p className="text-slate-900 text-base md:text-lg mb-10 leading-relaxed font-normal">
+              State-of-the-art electrospinning machines and nanofiber technology solutions designed for advanced research and industrial applications. 
             </p>
+            <a
+              href="http://espinnano.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 font-heading text-xs font-bold tracking-wider text-white bg-[#030B7D] px-6 py-3 rounded-md hover:bg-[#1A2FD4] transition-all duration-300 shadow-lg hover:shadow-[#030B7D]/25"
+            >
+              <span>Explore ESPIN-NANO</span>
+              <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
-
-          <Link
-            to="/products"
-            className="group inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-[#030B7D] border border-[#030B7D] px-6 py-3 rounded-md hover:bg-[#030B7D] hover:text-white transition-all duration-300 shrink-0 self-start sm:self-auto"
-          >
-            <Grid3X3 className="w-3.5 h-3.5" />
-            <span>View All Products</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
-        {/* 4-column card grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" style={{color:'black'}}>
-          {visibleProducts.map((product, idx) => (
-            <HomeProductCard
-              key={product.id}
-              product={product}
-              delay={(idx % 8) * 70}
-              visible={cardsVisible}
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white border border-[#EEF0FB] aspect-[4/3] flex items-center justify-center group">
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#030B7D]/5 to-[#1A2FD4]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
+            <img 
+              src={getAssetUrl(aboutEspinNano)} 
+              alt="Espin-Nano System" 
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
             />
-          ))}
+          </div>
         </div>
       </div>
     </section>
@@ -1687,20 +1626,15 @@ function Applications() {
 // 7. TRUSTED INSTITUTIONS COMPONENT
 // ============================================================================
 
-function Clients() {
-  const clientList = [
-    { name: "CSIR - NPL", sub: "National Physical Laboratory", logo: "/logo/c1-removebg-preview.png", url: "https://www.nplindia.org" },
-    { name: "IIT BHU", sub: "Indian Institute of Technology, Varanasi", logo: "/logo/c2-removebg-preview.png", url: "https://www.iitbhu.ac.in" },
-    { name: "IIT Guwahati", sub: "Indian Institute of Technology, Guwahati", logo: "/logo/c3-removebg-preview.png", url: "https://www.iitg.ac.in" },
-    { name: "IIT Roorkee", sub: "Indian Institute of Technology, Roorkee", logo: "/logo/c5-removebg-preview.png", url: "https://www.iitr.ac.in" },
-    { name: "IIST", sub: "Indian Inst. of Space Science & Tech", logo: "/logo/c6-removebg-preview.png", url: "https://www.iist.ac.in" },
-    { name: "CSIR - CLRI", sub: "Central Leather Research Institute", logo: "/logo/c7-removebg-preview.png", url: "https://clri.org" },
-    { name: "CSIR - NCL", sub: "National Chemical Laboratory", logo: "/logo/c8-removebg-preview.png", url: "https://www.ncl-india.org" },
-    { name: "NIT Rourkela", sub: "National Institute of Technology", logo: "/logo/c10-removebg-preview.png", url: "https://www.nitrkl.ac.in" },
-    { name: "Anna University", sub: "Chennai, India", logo: "/logo/c11-removebg-preview.png", url: "https://www.annauniv.edu" },
-    { name: "SRM University", sub: "SRM Institute of Science & Tech", logo: "/logo/c12-removebg-preview.png", url: "https://www.srmist.edu.in" },
-    { name: "IISc Bangalore", sub: "Indian Institute of Science", logo: "/logo/c13-removebg-preview.png", url: "https://iisc.ac.in" }
-  ];
+export function Clients() {
+  const clientList = tamilNaduUniversities
+    .filter((university) => university.logoPath)
+    .slice(0, 20)
+    .map((university) => ({
+      name: university.name,
+      logo: university.logoPath,
+      url: university.websiteUrl
+    }));
 
   return (
     <section className="py-14 bg-[#F4F5FD] relative border-y border-[#EEF0FB]">
@@ -2282,11 +2216,11 @@ Message Details: ${formData.message.trim() || 'No additional details provided.'}
 // 11. FLOATING CTA COMPONENT
 // ============================================================================
 
-function FloatingCTA() {
+export function FloatingCTA() {
   return (
     <div className="fixed bottom-6 right-6 z-40 select-none">
       <a
-        href="https://wa.me/914443302775"
+        href="https://wa.me/914443302775?text=Hello%20Physics%20Instruments%20Co.%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products."
         target="_blank"
         rel="noopener noreferrer"
         className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:shadow-[#25D366]/40 hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
@@ -2568,13 +2502,12 @@ export default function Home() {
       {/* 3b. Trust Metrics Section */}
       <Metrics />
 
-      {/* 4b. Product Card Grid Section */}
-      <HomeProductGrid />
+      {/* 4b. Espin-Nano Section */}
+      <EspinNanoSection />
 
       {/* 5. Engineering Capabilities Section */}
       <Capabilities />
 
-      <Clients />
 
       {/* 6. Applications Visual Panels Section */}
       <Applications />
@@ -2591,8 +2524,6 @@ export default function Home() {
       {/* 10. Final CTA Enquiry Form Section */}
       <EnquiryForm selectedProduct={selectedProduct} />
 
-      {/* 11. Floating FAB Trigger */}
-      <FloatingCTA />
 
       {/* 12. Specifications Drawer */}
       <ProductDetailDrawer

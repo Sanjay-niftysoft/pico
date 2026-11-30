@@ -2,6 +2,10 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Website enquiry email
+
+The Contact and Request a Quote forms send submissions to the separate sibling mail backend at `/mail/send-mail.php`. See [the mail backend setup](../mail/README.md) for Composer, SMTP, local development, and deployment instructions. Set `VITE_MAIL_API_URL` at build time only if your mail endpoint uses a different URL.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

@@ -4,22 +4,6 @@ import { Mail, MapPin, Phone, ChevronRight } from 'lucide-react';
 import logoImg from '../assets/images/logo.png';
 
 export default function Footer() {
-  const handleScrollTo = (e, id) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="bg-[#030B7D] text-white border-t border-white/5 relative">
 
@@ -112,21 +96,20 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-3">
               {[
-                { name: 'CHAAOS', id: 'products' },
-                { name: 'ULTRASONIC INTERFEROMETER', id: 'products' },
-                { name: 'DECADE BOXES', id: 'products' },
-                { name: 'STANDARDS', id: 'products' },
-                { name: 'ELECTRONIC CELL SUBSTITUTES', id: 'products' },
+                { name: 'CHAAOS', title: 'CHAAOS' },
+                { name: 'ULTRASONIC INTERFEROMETER', title: 'ULTRASONIC INTERFEROMETER' },
+                { name: 'DECADE BOXES', title: 'DECADE RESISTANCE BOX' },
+                { name: 'STANDARDS', title: 'STANDARD RESISTOR' },
+                { name: 'ELECTRONIC CELL SUBSTITUTES', title: 'ELECTRONIC CELL SUBSTITUTES' },
               ].map((prod, idx) => (
                 <li key={idx}>
-                  <a
-                    href={`#${prod.id}`}
-                    onClick={(e) => handleScrollTo(e, prod.id)}
+                  <Link
+                    to={`/products?title=${encodeURIComponent(prod.title)}`}
                     className="text-xs sm:text-sm text-white/85 hover:text-sci-cyan transition-colors duration-200 flex items-center gap-1"
                   >
                     <ChevronRightIcon />
                     <span>{prod.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -138,19 +121,19 @@ export default function Footer() {
               <h4 className="font-heading text-sm font-bold text-white uppercase tracking-wider mb-4 pb-2 border-b-2 border-sci-accent/30 w-fit">
                 Contact Us
               </h4>
-              <p className="text-xs leading-relaxed text-white/85 mb-4 flex items-start gap-2">
+              <p className="text-xs sm:text-sm leading-relaxed text-white/85 mb-4 flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-sci-cyan shrink-0 mt-0.5" />
                 <span>
                   Module 36, III Floor, Block II, SIDCO Electronic Complex, Industrial Estate, Guindy, Chennai - 600032.
                 </span>
               </p>
-              <div className="flex flex-col gap-2.5 mt-3 text-xs">
+              <div className="flex flex-col gap-2.5 mt-3 text-xs sm:text-sm">
                 <a href="tel:+914443302775" className="flex items-center gap-2 text-white/85 hover:text-sci-cyan transition-colors">
-                  <Phone className="w-3.5 h-3.5 text-sci-cyan shrink-0" />
+                  <Phone className="w-4 h-4 text-sci-cyan shrink-0" />
                   <span>Phone: +91 44 43302775</span>
                 </a>
                 <a href="mailto:pico@pico.in" className="flex items-center gap-2 text-white/85 hover:text-sci-cyan transition-colors">
-                  <Mail className="w-3.5 h-3.5 text-sci-cyan shrink-0" />
+                  <Mail className="w-4 h-4 text-sci-cyan shrink-0" />
                   <span>Email: pico@pico.in</span>
                 </a>
               </div>
