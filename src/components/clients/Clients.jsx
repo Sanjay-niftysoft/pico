@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { tamilNaduUniversities } from '../../data/tamilNaduUniversities';
+import { verifiedClients } from '../../data/clients';
 
 const categories = ['All', 'State Public', 'Deemed-to-be', 'State Private', 'Central'];
-const excludedUniversityNames = new Set([
+
+const darkLogoBackgroundNames = new Set([
+  'Vellore Institute of Technology (VIT)',
   'Bharathiar University',
-  'Central University of Tamil Nadu',
   'Avinashilingam Institute for Home Science and Higher Education for Women',
-  'Tamil University',
+  'Central University of Tamil Nadu',
 ]);
 
 function UniversityCard({ university }) {
@@ -14,10 +15,10 @@ function UniversityCard({ university }) {
   const logoSrc = university.logoPath
     ? `${import.meta.env.BASE_URL}${university.logoPath.replace(/^\/+/, '')}`
     : null;
-  const isVitLogo = university.name === 'Vellore Institute of Technology (VIT)';
+  const hasDarkLogoBg = darkLogoBackgroundNames.has(university.name);
   const cardContent = (
     <>
-      <div className={`flex h-32 w-full items-center justify-center sm:h-36 ${isVitLogo ? 'rounded-md bg-black' : ''}`}>
+      <div className={`flex h-32 w-full items-center justify-center sm:h-36 ${hasDarkLogoBg ? 'rounded-md bg-[#10233F]' : ''}`}>
         {logoSrc && !logoFailed && (
           <img
             src={logoSrc}
@@ -58,11 +59,10 @@ function UniversityCard({ university }) {
 
 export default function Clients() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const visibleUniversities = tamilNaduUniversities
+  const visibleUniversities = verifiedClients
     .filter(
       (university) =>
         university.logoPath &&
-        !excludedUniversityNames.has(university.name) &&
         (activeCategory === 'All' || university.category === activeCategory)
     )
     .slice()

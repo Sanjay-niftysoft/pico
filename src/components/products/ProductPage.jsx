@@ -2,7 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Grid3X3, ArrowRight } from 'lucide-react';
 import DecadeBoxesTemplate from './DecadeBoxesTemplate';
+import ProductImage from '../common/ProductImage';
 import { HOME_CATEGORIES } from '../../shared/components/home/Home';
+import { catalogProducts } from '../../data/catalogProducts';
 import leclancheCellImage from '../../assets/images/products/leclanche_cell_1787978608827.jpg';
 
 const getAssetUrl = (url) => {
@@ -122,8 +124,8 @@ const ALL_PRODUCTS = [
     desc: 'Comprehensive setup for studying optical fiber communication and characteristics.'
   },
   {
-    title: 'DIODE ZENOTE',
-    slug: 'diode-zenote',
+    title: 'ZENER DIODE',
+    slug: 'zener-diode',
     desc: 'Apparatus for studying the V-I characteristics of semiconductor diodes.'
   },
   {
@@ -153,18 +155,18 @@ const ALL_PRODUCTS = [
     image: '/DIGITAL POTENTIOMETER/DIGITAL POTENTIOMETER.png'
   },
   {
-    title: 'Four Brode Apparatus',
+    title: 'FOUR PROBE APPARATUS',
     slug: 'four-probe-apparatus',
     desc: 'Four-probe apparatus setup for determining resistivity of semiconductor samples.'
   },
   {
-    title: 'LATER DYNAMIC (CARD.)',
-    slug: 'later-dynamic-card',
+    title: 'LATTICE DYNAMIC',
+    slug: 'lattice-dynamic',
     desc: 'Dynamic characteristics and advanced study modular card.'
   },
   {
-    title: 'STEPHAN CONSTANT',
-    slug: 'stephan-constant',
+    title: 'STEPFANS CONSTANT',
+    slug: 'stepfans-constant',
     desc: 'Experimental setup for the verification of Stefan-Boltzmann law.'
   },
   {
@@ -195,11 +197,11 @@ const ALL_PRODUCTS = [
 ];
 
 function ProductsCatalog() {
-  const [visibleCount, setVisibleCount] = useState(ALL_PRODUCTS.length);
+  const [visibleCount, setVisibleCount] = useState(catalogProducts.length);
   const [loading, setLoading] = useState(false);
   const [isPageLoading, setIsPageLoading] = useState(true);
   const loadMoreRef = useRef(null);
-  const hasMore = visibleCount < ALL_PRODUCTS.length;
+  const hasMore = visibleCount < catalogProducts.length;
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
@@ -241,7 +243,7 @@ function ProductsCatalog() {
     return () => observer.disconnect();
   }, [hasMore, loading]);
 
-  const visibleCategories = ALL_PRODUCTS.slice(0, visibleCount);
+  const visibleCategories = catalogProducts.slice(0, visibleCount);
 
   return (
     <div className={`min-h-screen bg-[#F7FAFF] pb-24 font-sans transition-opacity duration-1000 ease-in-out ${isPageLoading ? 'opacity-0' : 'opacity-100'}`}>
@@ -277,27 +279,19 @@ function ProductsCatalog() {
 
             return (
               <Link
-                to={`/products?title=${encodeURIComponent(cat.title)}`}
+                to={cat.link || `/products?title=${encodeURIComponent(cat.title)}`}
                 key={cat.slug}
                 className="reveal-on-scroll opacity-0 translate-y-8 transition-all duration-700 ease-out group bg-white rounded-[20px] sm:rounded-[24px] border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden relative flex flex-col h-full p-5 sm:p-6 lg:p-7 hover:-translate-y-[5px] hover:shadow-[0_15px_40px_rgb(0,0,0,0.08)]"
               >
 
                 {/* 2. Image Placeholder */}
-                {cat.image ? (
-                  <div className={`w-full flex items-center justify-center relative aspect-[1.15/1] ${blobColor} rounded-[20px] overflow-hidden mb-6`}>
-                    <img
-                      src={getAssetUrl(cat.image.startsWith('public/') ? cat.image.substring(6) : cat.image)}
-                      alt={cat.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover relative z-10 transition-transform duration-300 group-hover:scale-[1.05]"
-                    />
-                  </div>
-                ) : (
-                  <div className={`w-full flex items-center justify-center relative aspect-[1.15/1] ${blobColor} rounded-[20px] overflow-hidden mb-6`}>
-                    <span className="text-gray-400 font-medium">No Image</span>
-                  </div>
-                )}
+                <ProductImage
+                  src={cat.image ? getAssetUrl(cat.image.startsWith('public/') ? cat.image.substring(6) : cat.image) : null}
+                  alt={cat.title}
+                  bgClassName="bg-white"
+                  containerClassName="rounded-[20px] mb-6 border border-slate-100"
+                  imgClassName="transition-transform duration-300 group-hover:scale-[1.04]"
+                />
 
                 {/* 1. Name / Title */}
                 <h3 className="text-[#030B7D] font-bold text-[14px] sm:text-[15px] xl:text-[16px] leading-[1.3] uppercase mb-4 sm:mb-5 text-center truncate w-full px-2" title={cat.title}>
@@ -509,7 +503,7 @@ export default function ProductPage({ title }) {
     "TRANSISTOR CHARACTERISTICS",
     "METER BRIDGE",
     "10 WIRE POTENTIOMETER",
-    "DIODE ZENOTE",
+    "ZENER DIODE",
     "DIODE ZENER",
     "DIODE CHARACTERISTICS",
     "ZENER DIODE",

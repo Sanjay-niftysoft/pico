@@ -15,7 +15,9 @@ import heroEducation from '../../../assets/images/hero_education.jpg';
 import aboutImg from '../../../assets/images/about_equipment.jpg';
 import aboutCollage from '../../../assets/images/about_collage.png';
 import aboutEspinNano from '../../../assets/images/product_espin_nano.jpg';
-import { tamilNaduUniversities } from '../../../data/tamilNaduUniversities';
+import { verifiedClients } from '../../../data/clients';
+import { catalogProducts } from '../../../data/catalogProducts';
+import ProductImage from '../../../components/common/ProductImage';
 // Helper to prefix asset paths with the correct base path (e.g. for /demo/)
 const getAssetUrl = (url) => {
   if (typeof url === 'string' && url.startsWith('/')) {
@@ -809,29 +811,7 @@ function HomeCategories() {
     return () => observer.disconnect();
   }, []);
 
-  const hasMore = visibleCount < HOME_CATEGORIES.length;
-
-  useEffect(() => {
-    if (!hasMore || loading) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setLoading(true);
-          setTimeout(() => {
-            setVisibleCount((prev) => prev + 6);
-            setLoading(false);
-          }, 1500);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (loadMoreRef.current) observer.observe(loadMoreRef.current);
-    return () => observer.disconnect();
-  }, [hasMore, loading]);
-
-  const visibleCategories = HOME_CATEGORIES.slice(0, visibleCount);
+  const visibleCategories = catalogProducts.slice(0, visibleCount);
 
   return (
     <section ref={sectionRef} className="py-24 bg-[#F4F5FD] relative border-b border-[#EEF0FB]">
@@ -868,23 +848,13 @@ function HomeCategories() {
               }}
             >
               {/* Image Container */}
-              <div className={`relative overflow-hidden aspect-[4/3] flex items-center justify-center ${cat.bgColor || 'bg-[#F4F5FD]'}`}>
-                {cat.image ? (
-                  <img
-                    src={getAssetUrl(cat.image.startsWith('public/') ? cat.image.substring(6) : cat.image)}
-                    alt={cat.title}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.08]"
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#030B7D]/5 to-[#030B7D]/10 flex flex-col items-center justify-center text-center p-6">
-                    <Grid3X3 className="w-8 h-8 text-[#030B7D]/20 mb-2" />
-                    <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#030B7D]/60 mb-1">Standard Series</span>
-                    <p className="text-[13px] font-bold text-[#030B7D] leading-snug px-3">{cat.title}</p>
-                  </div>
-                )}
-                {/* Gradient shimmer */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030B7D]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              </div>
+              <ProductImage
+                src={cat.image ? getAssetUrl(cat.image.startsWith('public/') ? cat.image.substring(6) : cat.image) : null}
+                alt={cat.title}
+                bgClassName="bg-white"
+                containerClassName="border-b border-[#EEF0FB]"
+                imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              />
 
               {/* Content */}
               <div className="p-6 flex flex-col flex-grow text-left">
@@ -899,7 +869,7 @@ function HomeCategories() {
                 <div className="h-[2px] w-0 bg-gradient-to-r from-[#030B7D] to-[#1A2FD4] rounded-full mb-4 group-hover:w-full transition-all duration-500 ease-out" />
 
                 <Link
-                  to={`/products?title=${encodeURIComponent(cat.title)}`}
+                  to={cat.link || `/products?title=${encodeURIComponent(cat.title)}`}
                   className="group/btn inline-flex items-center justify-center gap-2 font-heading text-[10px] font-bold uppercase tracking-wider text-white bg-[#030B7D] px-4 py-2.5 rounded-md hover:bg-[#1A2FD4] transition-all duration-300 hover:shadow-lg hover:shadow-[#030B7D]/25 hover:-translate-y-0.5 w-full text-center"
                 >
                   <span>Explore More</span>
@@ -918,14 +888,6 @@ function HomeCategories() {
             <Grid3X3 className="w-4 h-4" />
             <span>View More Products</span>
           </Link>
-
-          {hasMore && (
-            <div ref={loadMoreRef} className="absolute bottom-0 h-20 w-full pointer-events-none flex justify-center items-end">
-              {loading && (
-                <div className="w-6 h-6 border-2 border-[#030B7D]/30 border-t-[#030B7D] rounded-full animate-spin mb-4" />
-              )}
-            </div>
-          )}
         </div>
       </div>
     </section>
@@ -1627,9 +1589,8 @@ function Applications() {
 // ============================================================================
 
 export function Clients() {
-  const clientList = tamilNaduUniversities
+  const clientList = verifiedClients
     .filter((university) => university.logoPath)
-    .slice(0, 20)
     .map((university) => ({
       name: university.name,
       logo: university.logoPath,

@@ -544,9 +544,9 @@ const productData = {
       { question: "What is the difference between FOT1 and FOT2?", answer: "Model FOT2 includes a Fibre Optic Power Meter, an additional 5m cable, and an In-Line Adapter, allowing for advanced experiments like determining Fibre Loss and Attenuation." }
     ]
   },
-  "DIODE ZENOTE": {
+  "ZENER DIODE": {
     cardTitleSuffix: "",
-    heroTitle: "Diode Zenote Apparatus",
+    heroTitle: "Zener Diode Apparatus",
     heroSubtitle: "Apparatus for demonstrating semiconductor, Zenote diode and tunnel diode characteristics.",
     badge: "Physics Apparatus",
     icon: <Activity className="w-6 h-6 text-cyan-400" />,
@@ -866,8 +866,8 @@ const productData = {
 productData["Ultrasonic Interferometer"] = productData["digital Ultrasonic Interferometer"];
 productData["MAGNETIC EQUIPMENT"] = productData["EQUIPMENT"];
 productData["MAGNETIC ENVIRONMENT"] = productData["EQUIPMENT"];
-productData["DIODE ZENER"] = productData["DIODE ZENOTE"];
-productData["DIODE CHARACTERISTICS"] = productData["DIODE ZENOTE"];
+productData["DIODE ZENER"] = productData["ZENER DIODE"];
+productData["DIODE CHARACTERISTICS"] = productData["ZENER DIODE"];
 
 /**
  * Splits a spec line into { label, value } so it can be shown as a datasheet row.
